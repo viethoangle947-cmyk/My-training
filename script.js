@@ -1,8 +1,6 @@
-let count = 0;
 let menu = ["Trà sữa truyền thống", "Trà sữa matcha", "Trà sữa socola"];
 let gia = [25000, 30000, 30000];
-let gioHang = [0 , 0 , 0];
-const price = 25000;
+let gioHang = [0, 0, 0];
 const btn = document.querySelector("#orderBtn");
 const result = document.querySelector("#result");
 const cancelBtn = document.querySelector("#cancelBtn");
@@ -40,6 +38,15 @@ btn.addEventListener("click", function() {
 cancelBtn.addEventListener("click", function() {
   gioHang = [0, 0, 0];
   result.textContent = "Bạn đã đặt: 0 ly - Tổng: 0đ";
+});
+let chonMon = document.querySelector("#chonMon");
+chonMon.addEventListener("change", function() {
+  let viTri = chonMon.selectedIndex - 1;
+  if (viTri < 0) {
+    btn.textContent = "Đặt trà sữa";
+    return;
+  }
+  btn.textContent = "Đặt trà sữa (" + gia[viTri].toLocaleString("vi-VN") + "đ)";
 });
 let menuList = document.querySelector("#menuList");
 let text = "";
