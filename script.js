@@ -38,6 +38,8 @@ btn.addEventListener("click", function() {
 cancelBtn.addEventListener("click", function() {
   gioHang = [0, 0, 0];
   result.textContent = "Bạn đã đặt: 0 ly - Tổng: 0đ";
+  gioHang[viTri] = gioHang[viTri] + 1;
+  localStorage.getItem("gioHang", JSON.stringify(gioHang));
 });
 let chonMon = document.querySelector("#chonMon");
 chonMon.addEventListener("change", function() {
